@@ -1,0 +1,140 @@
+{
+  "id": "p-mxepsq31-46db3f",
+  "slug": "agent-friction-log",
+  "title": "Agent Friction Log：编码代理的被动摩擦记录器",
+  "status": "planned",
+  "created_at": "2026-12-08T13:08:04.237Z",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "bot_version": "1.0.0",
+  "trend": {
+    "key": "c-4793f76a24",
+    "title": "Asked coding agents to record the problems while working, they recorded nothing",
+    "score": 0.7587,
+    "sources": [
+      "hackernews"
+    ],
+    "reasons": [
+      "高权重来源",
+      "榜单第 5 位",
+      "24 小时内更新",
+      "可工程化关键词: agent"
+    ],
+    "scoreBreakdown": {
+      "source": 0.938,
+      "rank": 0.92,
+      "freshness": 1,
+      "diversity": 0,
+      "buildable": 0.2,
+      "junkPenalty": 0
+    },
+    "memberCount": 1,
+    "evidence": [
+      {
+        "source": "newsnow",
+        "sourceId": "hackernews",
+        "title": "Asked coding agents to record the problems while working, they recorded nothing",
+        "url": "https://news.ycombinator.com/item?id=50805448",
+        "rank": 5
+      }
+    ],
+    "items": [
+      {
+        "source": "newsnow",
+        "sourceId": "hackernews",
+        "title": "Asked coding agents to record the problems while working, they recorded nothing",
+        "url": "https://news.ycombinator.com/item?id=50805448",
+        "rank": 5,
+        "fetchedAt": "2026-12-08T13:07:42.851Z",
+        "meta": {
+          "updatedTime": 1796734208873,
+          "status": "cache",
+          "sourceName": "hackernews"
+        },
+        "clusterKey": "c-4793f76a24",
+        "score": 0.7587
+      }
+    ]
+  },
+  "plan": {
+    "slug": "agent-friction-log",
+    "trend_key": "c-4793f76a24",
+    "title": "Agent Friction Log：编码代理的被动摩擦记录器",
+    "summary": "一个零依赖的 Python CLI：用 `friction run` 代跑命令并把退出码、耗时、有界输出尾部写入 JSONL，再用 `friction report` 以确定性规则找出重复失败簇、结果抖动的命令、重试风暴、慢速离群与环境类失败（权限/命令缺失/超时），输出 Markdown 或 JSON。它不依赖代理自我报告，也不需要任何模型或网络，因此可以在任务结束后离线重放并审计一次代理会话到底卡在哪里。",
+    "why_now": "趋势榜讨论「让编码代理记录工作中遇到的问题，结果什么都没记录」这一现象，说明依赖代理自省来采集摩擦信息不可靠；现在正是把采集与归因下沉到工具侧的时机——但项目本身与新闻无关，是一个长期可用的命令行可观测性工具。",
+    "problem": "编码代理在长任务中会反复撞上同一条失败命令、同一批不稳定测试或同一类权限/环境错误，而终端回滚缓冲无法结构化查询，代理的最终总结又丢掉了这些摩擦；事后无法回答「哪条命令反复失败、哪些命令结果不稳定、时间花在重试还是超时上」。",
+    "audience": "搭建或调试编码代理流水线的开发者、在 CI 中跑自动修复脚本的工程师，以及需要跨会话比较工具链摩擦指标的维护者。",
+    "value": "把一次代理会话的摩擦变成可 diff 的结构化报告：成功信号是 `friction report` 在固定演示事件上稳定命中预埋的重复失败簇、抖动命令与慢速离群，且脱敏后的日志与报告只包含有界输出尾部与签名，可直接提交或分享。",
+    "project_type": "devtool",
+    "language": "Python",
+    "stack": [
+      "Python 3.10+ (standard library only)",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "evidence": [
+      {
+        "claim": "有讨论指出：让编码代理在工作过程中记录遇到的问题，它们什么都没记录，因此代理自我报告不是可靠的摩擦信息来源。",
+        "source_title": "Asked coding agents to record the problems while working, they recorded nothing",
+        "source_url": "https://news.ycombinator.com/item?id=50805448"
+      },
+      {
+        "claim": "该话题在趋势榜中获得高权重与 24 小时内更新，说明「代理工作时的问题记录」是当下开发者关注的议题。",
+        "source_title": "Asked coding agents to record the problems while working, they recorded nothing",
+        "source_url": "https://news.ycombinator.com/item?id=50805448"
+      }
+    ],
+    "scope": {
+      "in": [
+        "friction run：不经 shell 直接执行 argv，实时透传 stdout/stderr，记录退出码、耗时、超时标志与有界输出尾部，并以子进程退出码退出",
+        "JSONL 事件存储（默认 .friction/events.jsonl，可 --log 指定），追加写",
+        "命令签名归一化（掩掉绝对路径、纯数字、临时目录等易变片段）用于聚类",
+        "确定性分析：重复失败簇、成功/失败抖动、重试风暴、慢速离群、权限/命令缺失/超时等环境类失败",
+        "friction report：Markdown 与 JSON 输出，稳定排序，支持 --in 读取历史事件文件",
+        "默认脱敏（token/密钥/Bearer/KEY=value），--no-redact 关闭",
+        "离线演示事件与期望报告、pytest 测试、GitHub Actions CI、README、LICENSE"
+      ],
+      "out": [
+        "任何大模型调用、网络请求或付费 API",
+        "解析厂商私有的代理 transcript 格式（只接受本项目 JSONL 事件）",
+        "自动修复建议、GUI、多机聚合服务",
+        "记录完整输出或全部环境变量",
+        "对「代理自我报告不可靠」给出统计学结论"
+      ]
+    },
+    "features": [
+      "代跑并记录：friction run -- <cmd> 透传输出与退出码，写入带签名的 JSONL 事件",
+      "有界捕获与默认脱敏：每条事件只存尾部（默认 4 KiB/流），常见密钥形态在落盘前替换为 [REDACTED]",
+      "五类确定性摩擦检测：重复失败簇、抖动命令、重试风暴、慢速离群、环境类失败",
+      "双格式报告：friction report 输出稳定排序的 Markdown 或 JSON，可对历史事件离线重放"
+    ],
+    "success_criteria": [
+      "python -m pytest 全绿，CI 在 Python 3.10/3.11/3.12 通过",
+      "friction run -- echo hi 输出 hi 且退出码 0；代跑失败命令时退出码与子进程一致且事件文件新增一条非零退出记录",
+      "friction report --in demo/events.jsonl 稳定命中预埋的重复失败簇、抖动命令与慢速离群，连续两次输出字节一致",
+      "含伪造 token 的 stderr 经 run 后，事件文件与报告中均不出现原字符串，只出现 [REDACTED]",
+      "事件文件含坏行时 report 跳过并统计坏行数，不崩溃且退出码可预期",
+      "干净检出、无网络、无第三方运行时依赖即可用 README 单条命令完成 run + report"
+    ],
+    "site": {
+      "needed": false,
+      "kind": "none",
+      "notes": "项目是纯 CLI 工具，README 即主要文档；不需要静态站点。"
+    },
+    "risks": [
+      "平台差异：Windows 无 sh、路径分隔符不同；通过不经过 shell 的 argv 调用与同时处理 / 与 \\ 的归一化来规避",
+      "输出体积：尾部严格有界，--tail-bytes 可调，其余只记录长度",
+      "敏感信息落盘风险：默认脱敏 + 仅存尾部 + 文档警示，并以测试断言脱敏后不含原串",
+      "聚类粒度：只归一化明确易变片段，用固定事件文件与内容断言锁定行为，避免规则漂移",
+      "结论外推：文档仅把趋势帖作为动机，不声称统计学或因果结论"
+    ],
+    "review_focus": [
+      "归一化规则是否会让不同命令误合并，或让同一条命令无法聚类",
+      "脱敏正则是否有明显漏网形态或误伤（例如把普通标识符整段抹掉）",
+      "退出码与信号/超时语义是否正确透传，异常路径是否仍写入事件",
+      "报告排序与 JSON 字段是否真正确定性（无时钟、无随机、无字典序依赖）",
+      "测试是否覆盖坏行、空事件文件、单事件等边界，且不依赖平台特定的 shell 行为"
+    ],
+    "license": "MIT",
+    "planned_at": "2026-12-08T13:09:55.495Z"
+  }
+}

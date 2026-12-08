@@ -1,0 +1,213 @@
+{
+  "findings": {
+    "environment_failures": [
+      {
+        "category": "timeout",
+        "count": 1,
+        "exit_codes": [
+          124
+        ],
+        "sample_argv": [
+          "sleep",
+          "30"
+        ],
+        "sample_message": "",
+        "sessions": [
+          "demo"
+        ],
+        "signature": "sleep <n>"
+      },
+      {
+        "category": "command_not_found",
+        "count": 1,
+        "exit_codes": [
+          127
+        ],
+        "sample_argv": [
+          "pnpm",
+          "install"
+        ],
+        "sample_message": "command not found: pnpm",
+        "sessions": [
+          "demo"
+        ],
+        "signature": "pnpm install"
+      },
+      {
+        "category": "permission_denied",
+        "count": 1,
+        "exit_codes": [
+          1
+        ],
+        "sample_argv": [
+          "sudo",
+          "apt-get",
+          "install",
+          "-y",
+          "libpq-dev"
+        ],
+        "sample_message": "sudo: Permission denied",
+        "sessions": [
+          "demo"
+        ],
+        "signature": "sudo apt-get install -y libpq-dev"
+      }
+    ],
+    "flaky_commands": [
+      {
+        "failures": 3,
+        "invocations": 5,
+        "sessions": [
+          "demo"
+        ],
+        "signature": "pytest -q",
+        "successes": 2
+      }
+    ],
+    "repeat_failures": [
+      {
+        "exit_codes": [
+          7
+        ],
+        "failures": 4,
+        "first_ts": "2026-12-08T10:00:27.000Z",
+        "last_ts": "2026-12-08T10:00:57.000Z",
+        "sample_argv": [
+          "curl",
+          "-s",
+          "http://localhost:8000/health"
+        ],
+        "sessions": [
+          "demo"
+        ],
+        "signature": "curl -s http://localhost:8000/health"
+      },
+      {
+        "exit_codes": [
+          1
+        ],
+        "failures": 3,
+        "first_ts": "2026-12-08T10:00:00.000Z",
+        "last_ts": "2026-12-08T10:01:10.000Z",
+        "sample_argv": [
+          "pytest",
+          "-q"
+        ],
+        "sessions": [
+          "demo"
+        ],
+        "signature": "pytest -q"
+      },
+      {
+        "exit_codes": [
+          1
+        ],
+        "failures": 2,
+        "first_ts": "2026-12-08T10:00:12.000Z",
+        "last_ts": "2026-12-08T10:00:25.000Z",
+        "sample_argv": [
+          "pytest",
+          "tests/test_api.py"
+        ],
+        "sessions": [
+          "demo"
+        ],
+        "signature": "pytest tests/test_api.py"
+      },
+      {
+        "exit_codes": [
+          1
+        ],
+        "failures": 2,
+        "first_ts": "2026-12-08T10:00:07.000Z",
+        "last_ts": "2026-12-08T10:00:08.200Z",
+        "sample_argv": [
+          "ruff",
+          "check",
+          "."
+        ],
+        "sessions": [
+          "demo"
+        ],
+        "signature": "ruff check ."
+      }
+    ],
+    "retry_storms": [
+      {
+        "attempts": 3,
+        "exit_codes": [
+          0,
+          1
+        ],
+        "failures": 2,
+        "first_ts": "2026-12-08T10:00:00.000Z",
+        "last_ts": "2026-12-08T10:00:05.100Z",
+        "sample_argv": [
+          "pytest",
+          "-q"
+        ],
+        "session": "demo",
+        "signature": "pytest -q",
+        "span_ms": 5100
+      },
+      {
+        "attempts": 4,
+        "exit_codes": [
+          7
+        ],
+        "failures": 4,
+        "first_ts": "2026-12-08T10:00:27.000Z",
+        "last_ts": "2026-12-08T10:00:57.000Z",
+        "sample_argv": [
+          "curl",
+          "-s",
+          "http://localhost:8000/health"
+        ],
+        "session": "demo",
+        "signature": "curl -s http://localhost:8000/health",
+        "span_ms": 30000
+      }
+    ],
+    "slow_outliers": [
+      {
+        "duration_ms": 12300,
+        "exit_code": 1,
+        "median_ms": 750,
+        "ratio": 16.4,
+        "sample_argv": [
+          "pytest",
+          "tests/test_api.py"
+        ],
+        "session": "demo",
+        "signature": "pytest tests/test_api.py",
+        "ts": "2026-12-08T10:00:12.000Z"
+      },
+      {
+        "duration_ms": 5000,
+        "exit_code": 124,
+        "median_ms": 750,
+        "ratio": 6.67,
+        "sample_argv": [
+          "sleep",
+          "30"
+        ],
+        "session": "demo",
+        "signature": "sleep <n>",
+        "ts": "2026-12-08T10:01:02.000Z"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "summary": {
+    "bad_lines": 0,
+    "events": 19,
+    "failures": 14,
+    "sessions": [
+      "demo"
+    ],
+    "sessions_count": 1,
+    "successes": 5,
+    "timeouts": 1,
+    "total_duration_ms": 25500
+  }
+}
