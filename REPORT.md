@@ -4,7 +4,7 @@
 
 - 项目 ID：`p-mxepsq31-46db3f`
 - 状态：**已发布**
-- 生成时间：2026-12-08 14:37:37 UTC
+- 生成时间：2026-12-08 14:37:53 UTC
 - 模型：`opencode-go/deepseek-v4.1-flash`（全程锁定，无其他模型）
 - 项目类型：devtool / Python
 - 本地目录：`projects/2026-12-08-agent-friction-log`
@@ -146,8 +146,8 @@ friction --version
 
 ## 发布信息
 
-- GitHub 仓库：—
-- Release：—
+- GitHub 仓库：https://github.com/kylemarvin884/littletree-agent-friction-log
+- Release：https://github.com/kylemarvin884/littletree-agent-friction-log/releases/tag/v1.0.0
 - GitHub Pages：—
 - Cloudflare Pages：—
 - 版本：`v1.0.0`
